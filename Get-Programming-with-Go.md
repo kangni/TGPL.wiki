@@ -1,4 +1,4 @@
-#### 6.1.2 Zero value
+````#### 6.1.2 Zero value
 
 	在 Golang 中，每种类型都有相应的默认值，我们将其称为 zero value。
 	
@@ -45,3 +45,42 @@
         func (k kelvin) celsius() celsius
         //   名字   类型    方法名     返回值类型
         ```
+#### 14.1
+
+       函数变量声明
+
+       ```go
+       var sensor func() kelvin
+       ```
+
+#### 14.3
+
+     为函数声明新的类型有助于精简和明确调用者的代码。
+
+     ```go
+     type sensor func() kelvin
+
+     func measureTemperature(samples int, s func() kelvin)
+     // 定义 sensor 类型后，能够改写成下面写法。达到精简代码的目的。
+     func measureTemperature(samples int, s sensor)
+     ```
+
+#### 14.4
+
+     因为闭包保留的是周围变量的引用而不是副本值，所以修改被闭包捕获的变量可能会导致调用匿名函数的结果发生变化。
+
+     ```go
+     var k kelvin = 294.0
+     sensor := func() kelvin {
+       return k
+     }
+     fmt.Println(sensor()) //294
+     k++
+     fmt.Println(sensor()) //295
+     ```
+
+#### 16.3
+
+     在初始化大型数组时，可以将复合字面量拆分至多个行，使代码可读性更好。
+
+     在复合字面量里面使用省略号...而不是具体的数字作为数组长度时，元素列表末尾的逗号不能省略。

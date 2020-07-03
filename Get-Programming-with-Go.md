@@ -1,4 +1,4 @@
-````#### 6.1.2 Zero value
+#### 6.1.2 Zero value
 
 	在 Golang 中，每种类型都有相应的默认值，我们将其称为 zero value。
 	
@@ -42,43 +42,44 @@
 
         方法声明
 
-        ```go
-        func (k kelvin) celsius() celsius
-        //   名字   类型    方法名     返回值类型
-        ```
+```go
+func (k kelvin) celsius() celsius
+//   名字   类型    方法名     返回值类型
+```
+
 #### 14.1
 
        函数变量声明
 
-       ```go
-       var sensor func() kelvin
-       ```
+```go
+var sensor func() kelvin
+```
 
 #### 14.3
 
      为函数声明新的类型有助于精简和明确调用者的代码。
 
-     ```go
-     type sensor func() kelvin
+```go
+type sensor func() kelvin
 
-     func measureTemperature(samples int, s func() kelvin)
-     // 定义 sensor 类型后，能够改写成下面写法。达到精简代码的目的。
-     func measureTemperature(samples int, s sensor)
-     ```
+func measureTemperature(samples int, s func() kelvin)
+// 定义 sensor 类型后，能够改写成下面写法。达到精简代码的目的。
+func measureTemperature(samples int, s sensor)
+```
 
 #### 14.4
 
      因为闭包保留的是周围变量的引用而不是副本值，所以修改被闭包捕获的变量可能会导致调用匿名函数的结果发生变化。
 
-     ```go
-     var k kelvin = 294.0
-     sensor := func() kelvin {
-       return k
-     }
-     fmt.Println(sensor()) //294
-     k++
-     fmt.Println(sensor()) //295
-     ```
+```go
+var k kelvin = 294.0
+sensor := func() kelvin {
+  return k
+}
+fmt.Println(sensor()) //294
+k++
+fmt.Println(sensor()) //295
+```
 
 #### 16.3
 
@@ -127,12 +128,12 @@
 
      可以对结构中的字段打 tag，使 json 包在编码数据时能够修改字段的名称。注：被``包围是为了省下使用反斜杠转义的功夫。
 
-     ```go
-     type info struct {
-       Name string `json:"name"`
-       Age int `json:"age"`
-     }
-     ```
+```go
+type info struct {
+  Name string `json:"name"`
+  Age int `json:"age"`
+}
+```
 
 #### 26.1
 
@@ -187,4 +188,14 @@
     - 类型断言可以将值从接口类型转换为具体类型或者其他接口类型。
 
     - 尽量返回错误，而不是 panic。
+
+###  31
+
+     - 将互斥锁的定义放置在被保护的变量之上，并通过添加注释说明它们之间的关联，这是一种比较好的实践。
+     
+     - 应该将加锁之后要做的工作减至最少。
+
+     - 使用长时间运行的 goroutine 可以实现带有 select 循环的工作进程。
+
+     - 可以把工作进程的实现细节隐藏在方法后面。
     

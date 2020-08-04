@@ -27,7 +27,63 @@
 
 **** Query & Exec
 
-- Query 表示查询，会从数据库获取查询结果。没有就为空。
+- Query 表示查询，会从数据库获取查询结果集合。没有就为空。
 - QueryRow，表示只返回一行的查询，作为 Query 的一个常见特例。
 - Exec 表示执行语句，不会返回数据行。
 - Prepare 表示准备一个需要多次使用的语句，供后续执行用。
+
+#+begin_src go
+  var user User
+
+  rows, err := DB.Query(`
+    select *
+    from user
+    where id in (1, 2, 3)
+  `)
+
+  if err != nil {
+      errors.New("query error")
+  }
+
+  for rows.Next() {
+      err := rows.Scan(user.name, user.phone, user.gendar, user.role)
+      if err != nil {
+          fmt.Println(json.Marchal(user))
+      }
+  }
+
+  rows.Close()
+#+end_src
+
+- rows.Next(), 迭代读取结果集合。
+- rows.Scan(), 获取相应字段的一行数据。
+- rows.Err(), 退出迭代后检查错误。
+- rows.Close(), 关闭，释放连接。
+
+**** Transaction
+
+     #+begin_src go
+       tx, err := DB.Begin()
+       if err != nil {
+           fmt.Println("Transaction failed")
+       }
+
+       stmt, err := tx.Prepare(`
+         delete from user
+         where
+         id=?
+       `)
+
+       if err != nil {
+           fmt.Println("Prepare failed")
+           return false
+       }
+
+       res, err := stmt.Exec(user.id)
+       if err != nil {
+           fmt.Println("Exec failed")
+           return false
+       }
+
+       tx.Commit()
+     #+end_src

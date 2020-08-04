@@ -1,0 +1,33 @@
+** DB
+
+*** MySQL
+
+**** Initial
+
+   #+begin_src go
+     import (
+         "fmt"
+         "database/sql"
+         _ "github.com/go-sql-driver/mysql"
+     )
+
+     var DB *sql.DB
+
+     DB, err = sql.Open("mysql", "root:password@tcp(127.0.0.1:3306)/dbname?charset=utf8mb4?parseTime=true")
+     DB.SetConnMaxLifetime(100)
+     DB.SetMaxIdleConns(10)
+
+     if err := DB.Ping(); err != nil {
+         fmt.Println("open database fail")
+         return
+     }
+
+     fmt.Println("Conn success")
+   #+end_src
+
+**** Query & Exec
+
+- Query 表示查询，会从数据库获取查询结果。没有就为空。
+- QueryRow，表示只返回一行的查询，作为 Query 的一个常见特例。
+- Exec 表示执行语句，不会返回数据行。
+- Prepare 表示准备一个需要多次使用的语句，供后续执行用。
